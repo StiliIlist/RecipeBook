@@ -589,6 +589,13 @@
             <button class="nav-btn" data-page="ingredients-manager">
                 <i class="fas fa-carrot"></i> Ingredients
             </button>
+            <button class="nav-btn" data-page="ingredients-manager">
+                <i class="fas fa-carrot"></i> Ingredients
+            </button>
+            <!-- ADD THIS LINE BELOW ↓ -->
+            <button class="nav-btn" data-page="serving-scaler">
+                <i class="fas fa-scale-balanced"></i> Serving Scaler
+            </button>
         </nav>
     </div>
 </header>
@@ -641,6 +648,127 @@
                 </table>
             </div>
         </div>
+        </div>  ← this closes recipe-database (line 644)
+
+    <!-- ADD THIS ENTIRE BLOCK BELOW ↓ -->
+    <!-- ══════════════════ SERVING SCALER ══════════════════ -->
+    <div id="serving-scaler" class="page">
+        <div class="page-title"><i class="fas fa-scale-balanced"></i> Serving Scaler</div>
+        <div style="display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start">
+
+            <!-- Recipe card -->
+            <div class="card" style="padding:0;overflow:hidden">
+                <div style="background:var(--dark);padding:24px 28px">
+                    <div style="font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--primary-light);margin-bottom:4px" id="sc-category">—</div>
+                    <div style="font-family:'Playfair Display',serif;font-size:1.7rem;color:#fff;margin-bottom:6px" id="sc-title">Select a recipe</div>
+                    <div style="font-size:0.85rem;color:rgba(255,255,255,0.5)" id="sc-desc">Use the panel on the right to pick a recipe from your database.</div>
+                </div>
+                <div style="display:flex;border-bottom:1px solid var(--border)">
+                    <div style="flex:1;padding:12px 16px;text-align:center;border-right:1px solid var(--border)"><span style="font-size:0.7rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);display:block">Prep</span><span style="font-family:monospace;font-size:0.95rem;color:var(--dark)" id="sc-prep">—</span></div>
+                    <div style="flex:1;padding:12px 16px;text-align:center;border-right:1px solid var(--border)"><span style="font-size:0.7rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);display:block">Cook</span><span style="font-family:monospace;font-size:0.95rem;color:var(--dark)" id="sc-cook">—</span></div>
+                    <div style="flex:1;padding:12px 16px;text-align:center;border-right:1px solid var(--border)"><span style="font-size:0.7rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);display:block">Base</span><span style="font-family:monospace;font-size:0.95rem;color:var(--dark)" id="sc-base">—</span></div>
+                    <div style="flex:1;padding:12px 16px;text-align:center"><span style="font-size:0.7rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);display:block">Scaled</span><span style="font-family:monospace;font-size:0.95rem;color:var(--primary);font-weight:600" id="sc-scaled">—</span></div>
+                </div>
+                <div style="padding:20px 24px">
+                    <div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--dark);margin-bottom:12px">Ingredients</div>
+                    <table style="width:100%;border-collapse:collapse;font-size:0.875rem">
+                        <thead><tr>
+                            <th style="padding:8px 12px;text-align:left;font-size:0.7rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border)">Ingredient</th>
+                            <th style="padding:8px 12px;text-align:right;font-size:0.7rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border)">Original</th>
+                            <th style="padding:8px 12px;text-align:right;font-size:0.7rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border)">Scaled</th>
+                            <th style="padding:8px 12px;text-align:left;font-size:0.7rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border)">Allergens</th>
+                        </tr></thead>
+                        <tbody id="sc-ing-tbody">
+                            <tr><td colspan="4" style="padding:32px;text-align:center;color:var(--muted)">No recipe selected</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="padding:0 24px 20px" id="sc-instructions-wrap" style="display:none">
+                    <div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--dark);margin-bottom:12px;padding-top:16px;border-top:1px solid var(--border)">Instructions</div>
+                    <ol style="padding-left:20px;font-size:0.875rem;color:var(--mid);line-height:1.7" id="sc-instructions-list"></ol>
+                </div>
+            </div>
+
+            <!-- Scaler panel -->
+            <div class="card" style="padding:0;overflow:hidden;position:sticky;top:80px">
+                <div style="background:var(--primary);padding:18px 22px">
+                    <div style="font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.7);margin-bottom:2px">Scale Recipe</div>
+                    <div style="font-family:'Playfair Display',serif;font-size:1.1rem;color:#fff">Adjust Servings</div>
+                </div>
+
+                <!-- Recipe picker -->
+                <div style="padding:16px 18px;border-bottom:1px solid var(--border)">
+                    <label style="font-size:0.72rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px">Select Recipe</label>
+                    <select id="sc-recipe-select" onchange="scSelectRecipe(this.value)" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:7px;font-size:0.875rem">
+                        <option value="">— choose a recipe —</option>
+                    </select>
+                </div>
+
+                <div style="padding:18px 18px 0">
+                    <!-- +/- control -->
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+                        <span style="font-size:0.72rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted)">Servings</span>
+                        <div style="display:flex;align-items:center;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--bg)">
+                            <button onclick="scChange(-1)" style="width:34px;height:34px;border:none;background:none;cursor:pointer;font-size:1.1rem;color:var(--mid);transition:all 0.15s" id="sc-btn-dec">−</button>
+                            <input type="number" id="sc-input" value="1" min="1" max="100" oninput="scSetServing(parseInt(this.value)||1)"
+                                style="width:48px;height:34px;border:none;border-left:1px solid var(--border);border-right:1px solid var(--border);background:white;font-family:monospace;font-size:1rem;font-weight:600;color:var(--primary);text-align:center;outline:none">
+                            <button onclick="scChange(1)"  style="width:34px;height:34px;border:none;background:none;cursor:pointer;font-size:1.1rem;color:var(--mid);transition:all 0.15s" id="sc-btn-inc">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Slider -->
+                    <div style="position:relative;margin-bottom:6px">
+                        <div style="height:5px;background:var(--bg);border-radius:3px;border:1px solid var(--border);position:relative">
+                            <div id="sc-slider-fill" style="position:absolute;height:100%;background:var(--primary);border-radius:3px;width:0%;transition:width 0.2s"></div>
+                        </div>
+                        <input type="range" id="sc-slider" min="1" max="100" value="1" oninput="scSetServing(parseInt(this.value))"
+                            style="position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;height:100%;margin:0">
+                    </div>
+                    <div style="display:flex;justify-content:space-between;font-size:0.68rem;color:var(--muted);font-family:monospace;margin-bottom:16px">
+                        <span>1</span><span>25</span><span>50</span><span>75</span><span>100</span>
+                    </div>
+
+                    <!-- Presets -->
+                    <div style="font-size:0.68rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:7px">Quick presets</div>
+                    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:16px" id="sc-presets">
+                        <button class="sc-preset" data-n="1"  onclick="scSetServing(1)"  style="padding:7px 4px;background:var(--bg);border:1px solid var(--border);border-radius:7px;cursor:pointer;text-align:center;transition:all 0.15s"><span style="font-family:monospace;font-size:0.9rem;font-weight:500;display:block;color:var(--dark)">1</span><span style="font-size:0.62rem;color:var(--muted)">Solo</span></button>
+                        <button class="sc-preset" data-n="2"  onclick="scSetServing(2)"  style="padding:7px 4px;background:var(--bg);border:1px solid var(--border);border-radius:7px;cursor:pointer;text-align:center;transition:all 0.15s"><span style="font-family:monospace;font-size:0.9rem;font-weight:500;display:block;color:var(--dark)">2</span><span style="font-size:0.62rem;color:var(--muted)">Couple</span></button>
+                        <button class="sc-preset" data-n="4"  onclick="scSetServing(4)"  style="padding:7px 4px;background:var(--bg);border:1px solid var(--border);border-radius:7px;cursor:pointer;text-align:center;transition:all 0.15s"><span style="font-family:monospace;font-size:0.9rem;font-weight:500;display:block;color:var(--dark)">4</span><span style="font-size:0.62rem;color:var(--muted)">Family</span></button>
+                        <button class="sc-preset" data-n="8"  onclick="scSetServing(8)"  style="padding:7px 4px;background:var(--bg);border:1px solid var(--border);border-radius:7px;cursor:pointer;text-align:center;transition:all 0.15s"><span style="font-family:monospace;font-size:0.9rem;font-weight:500;display:block;color:var(--dark)">8</span><span style="font-size:0.62rem;color:var(--muted)">Party</span></button>
+                        <button class="sc-preset" data-n="12" onclick="scSetServing(12)" style="padding:7px 4px;background:var(--bg);border:1px solid var(--border);border-radius:7px;cursor:pointer;text-align:center;transition:all 0.15s"><span style="font-family:monospace;font-size:0.9rem;font-weight:500;display:block;color:var(--dark)">12</span><span style="font-size:0.62rem;color:var(--muted)">Crowd</span></button>
+                        <button class="sc-preset" data-n="24" onclick="scSetServing(24)" style="padding:7px 4px;background:var(--bg);border:1px solid var(--border);border-radius:7px;cursor:pointer;text-align:center;transition:all 0.15s"><span style="font-family:monospace;font-size:0.9rem;font-weight:500;display:block;color:var(--dark)">24</span><span style="font-size:0.62rem;color:var(--muted)">Catering</span></button>
+                        <button class="sc-preset" data-n="50" onclick="scSetServing(50)" style="padding:7px 4px;background:var(--bg);border:1px solid var(--border);border-radius:7px;cursor:pointer;text-align:center;transition:all 0.15s"><span style="font-family:monospace;font-size:0.9rem;font-weight:500;display:block;color:var(--dark)">50</span><span style="font-size:0.62rem;color:var(--muted)">Event</span></button>
+                        <button class="sc-preset" data-n="100" onclick="scSetServing(100)" style="padding:7px 4px;background:var(--bg);border:1px solid var(--border);border-radius:7px;cursor:pointer;text-align:center;transition:all 0.15s"><span style="font-family:monospace;font-size:0.9rem;font-weight:500;display:block;color:var(--dark)">100</span><span style="font-size:0.62rem;color:var(--muted)">Bulk</span></button>
+                    </div>
+
+                    <!-- Scale info -->
+                    <div style="background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:12px 14px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between">
+                        <div>
+                            <div style="font-size:0.72rem;color:var(--muted)">Scale factor</div>
+                            <div style="font-size:0.72rem;color:var(--muted);margin-top:2px" id="sc-factor-desc">—</div>
+                        </div>
+                        <div style="font-family:monospace;font-size:1.2rem;font-weight:600;color:var(--dark)" id="sc-factor-display">—</div>
+                    </div>
+
+                    <!-- Fraction toggle -->
+                    <label style="display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:10px 12px;margin-bottom:14px;cursor:pointer">
+                        <span style="font-size:0.8rem;color:var(--mid);flex:1">Show as fractions (½, ¾…)</span>
+                        <input type="checkbox" id="sc-fractions" onchange="scRender()" checked style="width:16px;height:16px;accent-color:var(--primary);cursor:pointer">
+                    </label>
+
+                    <div style="height:1px;background:var(--border);margin-bottom:14px"></div>
+
+                    <!-- Copy + Reset -->
+                    <button onclick="scCopy()" id="sc-copy-btn" style="width:100%;padding:11px;background:var(--dark);color:#fff;border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-weight:600;font-size:0.875rem;cursor:pointer;margin-bottom:8px;transition:all 0.2s">
+                        Copy scaled ingredients
+                    </button>
+                    <button onclick="scReset()" style="width:100%;padding:9px;background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:0.8rem;cursor:pointer;transition:all 0.2s;margin-bottom:18px">
+                        ↺ Reset to original
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
     </div>
 
     <!-- ═══════════════════════════════ RECIPE BUILDER ═══════════════════════════════ -->
@@ -1572,6 +1700,163 @@ function esc(str) {
     if (!str) return '';
     return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
+// ══════════════════════════════════════════════════════════════════════
+//  SERVING SCALER
+// ══════════════════════════════════════════════════════════════════════
+let scRecipeId  = null;
+let scServings  = 1;
+
+const SC_FRACTIONS = [
+    [0.125,'⅛'],[0.25,'¼'],[0.333,'⅓'],[0.5,'½'],
+    [0.667,'⅔'],[0.75,'¾'],[0.875,'⅞']
+];
+
+function scToFraction(n) {
+    if (!document.getElementById('sc-fractions').checked) return scSmartNum(n);
+    if (n === 0) return '0';
+    const whole = Math.floor(n), dec = n - whole;
+    if (dec < 0.04) return whole || '0';
+    let best = SC_FRACTIONS[0], bestD = Infinity;
+    for (const [v, s] of SC_FRACTIONS) { const d = Math.abs(dec - v); if (d < bestD) { bestD = d; best = [v, s]; } }
+    return whole ? `${whole} ${best[1]}` : best[1];
+}
+
+function scSmartNum(n) {
+    if (!n) return '0';
+    if (Number.isInteger(n)) return String(n);
+    if (n < 10) return parseFloat(n.toFixed(2)).toString();
+    return Math.round(n).toString();
+}
+
+function scPopulateSelect() {
+    const sel = document.getElementById('sc-recipe-select');
+    const cur = sel.value;
+    sel.innerHTML = '<option value="">— choose a recipe —</option>';
+    recipes.forEach(r => {
+        const opt = document.createElement('option');
+        opt.value = r.id;
+        opt.textContent = r.name;
+        if (r.id == cur) opt.selected = true;
+        sel.appendChild(opt);
+    });
+}
+
+function scSelectRecipe(id) {
+    scRecipeId = parseInt(id) || null;
+    if (!scRecipeId) return;
+    const r = recipes.find(x => x.id === scRecipeId);
+    if (!r) return;
+    scServings = r.servings || 1;
+    document.getElementById('sc-input').value  = scServings;
+    document.getElementById('sc-slider').value = Math.min(scServings, 100);
+    scRender();
+}
+
+function scSetServing(n) {
+    n = Math.max(1, Math.min(100, Math.round(n) || 1));
+    scServings = n;
+    document.getElementById('sc-input').value  = n;
+    document.getElementById('sc-slider').value = Math.min(n, 100);
+    document.getElementById('sc-slider-fill').style.width = ((n - 1) / 99 * 100) + '%';
+    document.querySelectorAll('.sc-preset').forEach(b => {
+        const isActive = parseInt(b.dataset.n) === n;
+        b.style.borderColor    = isActive ? 'var(--primary)' : 'var(--border)';
+        b.style.background     = isActive ? 'var(--primary-glow)' : 'var(--bg)';
+    });
+    scRender();
+}
+
+function scChange(delta) { scSetServing(scServings + delta); }
+
+function scReset() {
+    if (!scRecipeId) return;
+    const r = recipes.find(x => x.id === scRecipeId);
+    if (r) scSetServing(r.servings || 1);
+}
+
+function scRender() {
+    const r = scRecipeId ? recipes.find(x => x.id === scRecipeId) : null;
+    if (!r) {
+        document.getElementById('sc-factor-display').textContent = '—';
+        document.getElementById('sc-factor-desc').textContent = '—';
+        return;
+    }
+
+    const base   = r.servings || 1;
+    const factor = scServings / base;
+
+    // Header
+    document.getElementById('sc-title').textContent    = r.name;
+    document.getElementById('sc-category').textContent = r.category || '';
+    document.getElementById('sc-desc').textContent     = r.description || '';
+    document.getElementById('sc-prep').textContent     = r.prepTime  ? r.prepTime + ' min'  : '—';
+    document.getElementById('sc-cook').textContent     = r.cookTime  ? r.cookTime + ' min'  : '—';
+    document.getElementById('sc-base').textContent     = base + ' srv';
+    document.getElementById('sc-scaled').textContent   = scServings + ' srv';
+
+    // Factor pill
+    const fEl = document.getElementById('sc-factor-display');
+    fEl.textContent = '×' + (factor % 1 === 0 ? factor.toFixed(1) : factor.toFixed(2));
+    fEl.style.color = factor > 1 ? 'var(--success)' : factor < 1 ? 'var(--danger)' : 'var(--muted)';
+    document.getElementById('sc-factor-desc').textContent =
+        factor === 1 ? 'No change' :
+        factor > 1   ? `+${((factor-1)*100).toFixed(0)}% more` :
+                       `${((1-factor)*100).toFixed(0)}% less`;
+
+    // Ingredients table
+    const tbody = document.getElementById('sc-ing-tbody');
+    if (!r.ingredients || !r.ingredients.length) {
+        tbody.innerHTML = '<tr><td colspan="4" style="padding:24px;text-align:center;color:var(--muted)">No ingredients on this recipe</td></tr>';
+    } else {
+        tbody.innerHTML = r.ingredients.map(ing => {
+            const scaled = ing.qty * factor;
+            const match  = ingredients.find(x => x.name === ing.name);
+            const allergenHtml = match && match.allergens.length
+                ? match.allergens.map(a => `<span class="badge badge-warn">${esc(a)}</span>`).join(' ')
+                : '<span style="color:var(--muted);font-size:0.78rem">—</span>';
+            return `
+                <tr style="transition:background 0.15s" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background=''">
+                    <td style="padding:11px 12px;border-bottom:1px solid var(--border);color:var(--dark);font-weight:500">${esc(ing.name)}</td>
+                    <td style="padding:11px 12px;border-bottom:1px solid var(--border);text-align:right;font-family:monospace;color:var(--muted);font-size:0.85rem">${scToFraction(ing.qty)} ${ing.unit}</td>
+                    <td style="padding:11px 12px;border-bottom:1px solid var(--border);text-align:right;font-family:monospace;font-weight:600;color:var(--primary);font-size:0.9rem">${scToFraction(scaled)} ${ing.unit}</td>
+                    <td style="padding:11px 12px;border-bottom:1px solid var(--border)">${allergenHtml}</td>
+                </tr>`;
+        }).join('');
+    }
+
+    // Instructions
+    const instrWrap = document.getElementById('sc-instructions-wrap');
+    const instrList = document.getElementById('sc-instructions-list');
+    if (r.instructions && r.instructions.length) {
+        instrList.innerHTML = r.instructions.map(s => `<li style="margin-bottom:8px">${esc(s)}</li>`).join('');
+        instrWrap.style.display = 'block';
+    } else {
+        instrWrap.style.display = 'none';
+    }
+
+    // Slider fill sync
+    document.getElementById('sc-slider-fill').style.width = ((scServings - 1) / 99 * 100) + '%';
+}
+
+function scCopy() {
+    const r = scRecipeId ? recipes.find(x => x.id === scRecipeId) : null;
+    if (!r) { toast('Select a recipe first.', 'error'); return; }
+    const factor = scServings / (r.servings || 1);
+    const lines  = [`${r.name} — ${scServings} servings (×${factor.toFixed(2)})`, ''];
+    (r.ingredients || []).forEach(ing => {
+        lines.push(`• ${scToFraction(ing.qty * factor)} ${ing.unit} ${ing.name}`);
+    });
+    navigator.clipboard.writeText(lines.join('\n')).then(() => {
+        const btn = document.getElementById('sc-copy-btn');
+        btn.textContent = '✓ Copied!';
+        btn.style.background = 'var(--success)';
+        setTimeout(() => { btn.textContent = 'Copy scaled ingredients'; btn.style.background = 'var(--dark)'; }, 2000);
+    }).catch(() => toast('Copy failed.', 'error'));
+}
+
+// Re-populate scaler dropdown whenever recipes change
+const _origRenderRecipes = renderRecipes;
+renderRecipes = function() { _origRenderRecipes(); scPopulateSelect(); };
 </script>
 </body>
 </html>
