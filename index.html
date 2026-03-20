@@ -552,6 +552,336 @@
         .stat-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; line-height: 1; color: var(--dark); }
         .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
 
+        /* ── COOK MODE ── */
+        #cook-mode-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9000;
+            background: #0d0d0d;
+            color: #fff;
+            font-family: 'DM Sans', sans-serif;
+            overflow: hidden;
+            touch-action: pan-y;
+        }
+        #cook-mode-overlay.active { display: flex; flex-direction: column; }
+
+        .cm-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 24px;
+            background: rgba(255,255,255,0.04);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            flex-shrink: 0;
+            gap: 12px;
+        }
+        .cm-recipe-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            color: rgba(255,255,255,0.9);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex: 1;
+        }
+        .cm-close-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: rgba(255,255,255,0.7);
+            padding: 7px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+        .cm-close-btn:hover { background: rgba(255,255,255,0.18); color: #fff; }
+
+        .cm-progress-bar-wrap {
+            height: 3px;
+            background: rgba(255,255,255,0.07);
+            flex-shrink: 0;
+        }
+        .cm-progress-bar {
+            height: 100%;
+            background: var(--primary-light);
+            transition: width 0.4s cubic-bezier(.4,0,.2,1);
+        }
+
+        .cm-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Step track — slides horizontally */
+        .cm-track {
+            display: flex;
+            height: 100%;
+            transition: transform 0.38s cubic-bezier(.4,0,.2,1);
+            will-change: transform;
+        }
+        .cm-step-slide {
+            flex-shrink: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 10vw;
+            text-align: center;
+            gap: 24px;
+        }
+
+        .cm-step-num {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--primary-light);
+        }
+        .cm-step-text {
+            font-size: clamp(1.5rem, 4vw, 2.6rem);
+            line-height: 1.35;
+            color: #fff;
+            max-width: 820px;
+            font-weight: 300;
+        }
+        .cm-step-text strong { font-weight: 600; color: #ffd99a; }
+
+        .cm-timer-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        .cm-timer-display {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 8vw, 5rem);
+            line-height: 1;
+            color: #fff;
+            letter-spacing: -0.02em;
+            min-width: 220px;
+            text-align: center;
+        }
+        .cm-timer-display.running { color: var(--primary-light); }
+        .cm-timer-display.done    { color: #22c55e; }
+        .cm-timer-controls {
+            display: flex;
+            gap: 10px;
+        }
+        .cm-timer-btn {
+            padding: 9px 22px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+        .cm-timer-btn.start  { background: var(--primary); color: #fff; }
+        .cm-timer-btn.start:hover { background: #9a3412; }
+        .cm-timer-btn.pause  { background: rgba(255,255,255,0.12); color: #fff; }
+        .cm-timer-btn.pause:hover { background: rgba(255,255,255,0.2); }
+        .cm-timer-btn.reset  { background: transparent; color: rgba(255,255,255,0.4); border: 1px solid rgba(255,255,255,0.15); }
+        .cm-timer-btn.reset:hover { color: rgba(255,255,255,0.7); }
+        .cm-timer-set {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .cm-timer-preset {
+            padding: 5px 13px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.18);
+            background: transparent;
+            color: rgba(255,255,255,0.6);
+            font-size: 0.78rem;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .cm-timer-preset:hover  { background: rgba(255,255,255,0.1); color: #fff; }
+        .cm-timer-preset.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+        /* Footer nav */
+        .cm-footer {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 24px;
+            background: rgba(255,255,255,0.03);
+            border-top: 1px solid rgba(255,255,255,0.07);
+            flex-shrink: 0;
+        }
+        .cm-nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border-radius: 9px;
+            border: none;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        .cm-nav-btn.prev {
+            background: rgba(255,255,255,0.07);
+            color: rgba(255,255,255,0.6);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .cm-nav-btn.prev:hover { background: rgba(255,255,255,0.13); color: #fff; }
+        .cm-nav-btn.next {
+            background: var(--primary);
+            color: #fff;
+            flex: 1;
+            justify-content: center;
+        }
+        .cm-nav-btn.next:hover  { background: #9a3412; }
+        .cm-nav-btn.finish {
+            background: #15803d;
+            color: #fff;
+            flex: 1;
+            justify-content: center;
+        }
+        .cm-nav-btn.finish:hover { background: #166534; }
+        .cm-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+        /* Dot progress */
+        .cm-dots {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+        }
+        .cm-dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .cm-dot.active {
+            background: var(--primary-light);
+            width: 18px;
+            border-radius: 3px;
+        }
+        .cm-dot.done { background: rgba(255,255,255,0.45); }
+
+        /* Ingredients sidebar peek */
+        .cm-ing-peek {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: rgba(13,13,13,0.96);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            transform: translateY(100%);
+            transition: transform 0.35s cubic-bezier(.4,0,.2,1);
+            max-height: 55vh;
+            overflow-y: auto;
+            padding: 0 24px 24px;
+            z-index: 10;
+            backdrop-filter: blur(12px);
+        }
+        .cm-ing-peek.open { transform: translateY(0); }
+        .cm-ing-peek-handle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0 12px;
+            cursor: pointer;
+        }
+        .cm-ing-peek-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.5);
+        }
+        .cm-ing-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 8px;
+        }
+        .cm-ing-item {
+            background: rgba(255,255,255,0.06);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 0.875rem;
+            color: rgba(255,255,255,0.8);
+        }
+        .cm-ing-qty {
+            font-weight: 600;
+            color: var(--primary-light);
+            margin-right: 4px;
+        }
+
+        /* Swipe hint */
+        .cm-swipe-hint {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.25);
+            pointer-events: none;
+            animation: fadeOut 3s ease 2s forwards;
+        }
+        @keyframes fadeOut { from{opacity:1} to{opacity:0} }
+
+        /* Done screen */
+        .cm-done-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            gap: 20px;
+            padding: 40px;
+            text-align: center;
+        }
+        .cm-done-icon { font-size: 4rem; }
+        .cm-done-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #fff;
+        }
+        .cm-done-sub { color: rgba(255,255,255,0.5); font-size: 1rem; }
+        .cm-done-btn {
+            padding: 13px 36px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 9px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 12px;
+        }
+        .cm-done-btn:hover { background: #9a3412; }
+
+        /* Pulse ring for timer done */
+        @keyframes pulseRing {
+            0%   { box-shadow: 0 0 0 0 rgba(34,197,94,0.5); }
+            70%  { box-shadow: 0 0 0 20px rgba(34,197,94,0); }
+            100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+        }
+        .cm-timer-display.done { animation: pulseRing 1.2s ease infinite; border-radius: 8px; }
+
         /* ── FOOTER ── */
         footer {
             text-align: center;
@@ -589,14 +919,10 @@
             <button class="nav-btn" data-page="ingredients-manager">
                 <i class="fas fa-carrot"></i> Ingredients
             </button>
-            <button class="nav-btn" data-page="ingredients-manager">
-                <i class="fas fa-carrot"></i> Ingredients
-            </button>
-            <!-- ADD THIS LINE BELOW ↓ -->
-            <button class="nav-btn" data-page="serving-scaler">
-                <i class="fas fa-scale-balanced"></i> Serving Scaler
-            </button>
         </nav>
+        <button class="nav-btn" id="cook-mode-nav-btn" onclick="openCookMode(null)" style="background:var(--primary);border-color:var(--primary);color:#fff;margin-left:8px">
+            <i class="fas fa-fire"></i> Cook Mode
+        </button>
     </div>
 </header>
 
@@ -648,127 +974,6 @@
                 </table>
             </div>
         </div>
-        </div>  ← this closes recipe-database (line 644)
-
-    <!-- ADD THIS ENTIRE BLOCK BELOW ↓ -->
-    <!-- ══════════════════ SERVING SCALER ══════════════════ -->
-    <div id="serving-scaler" class="page">
-        <div class="page-title"><i class="fas fa-scale-balanced"></i> Serving Scaler</div>
-        <div style="display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start">
-
-            <!-- Recipe card -->
-            <div class="card" style="padding:0;overflow:hidden">
-                <div style="background:var(--dark);padding:24px 28px">
-                    <div style="font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--primary-light);margin-bottom:4px" id="sc-category">—</div>
-                    <div style="font-family:'Playfair Display',serif;font-size:1.7rem;color:#fff;margin-bottom:6px" id="sc-title">Select a recipe</div>
-                    <div style="font-size:0.85rem;color:rgba(255,255,255,0.5)" id="sc-desc">Use the panel on the right to pick a recipe from your database.</div>
-                </div>
-                <div style="display:flex;border-bottom:1px solid var(--border)">
-                    <div style="flex:1;padding:12px 16px;text-align:center;border-right:1px solid var(--border)"><span style="font-size:0.7rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);display:block">Prep</span><span style="font-family:monospace;font-size:0.95rem;color:var(--dark)" id="sc-prep">—</span></div>
-                    <div style="flex:1;padding:12px 16px;text-align:center;border-right:1px solid var(--border)"><span style="font-size:0.7rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);display:block">Cook</span><span style="font-family:monospace;font-size:0.95rem;color:var(--dark)" id="sc-cook">—</span></div>
-                    <div style="flex:1;padding:12px 16px;text-align:center;border-right:1px solid var(--border)"><span style="font-size:0.7rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);display:block">Base</span><span style="font-family:monospace;font-size:0.95rem;color:var(--dark)" id="sc-base">—</span></div>
-                    <div style="flex:1;padding:12px 16px;text-align:center"><span style="font-size:0.7rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);display:block">Scaled</span><span style="font-family:monospace;font-size:0.95rem;color:var(--primary);font-weight:600" id="sc-scaled">—</span></div>
-                </div>
-                <div style="padding:20px 24px">
-                    <div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--dark);margin-bottom:12px">Ingredients</div>
-                    <table style="width:100%;border-collapse:collapse;font-size:0.875rem">
-                        <thead><tr>
-                            <th style="padding:8px 12px;text-align:left;font-size:0.7rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border)">Ingredient</th>
-                            <th style="padding:8px 12px;text-align:right;font-size:0.7rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border)">Original</th>
-                            <th style="padding:8px 12px;text-align:right;font-size:0.7rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border)">Scaled</th>
-                            <th style="padding:8px 12px;text-align:left;font-size:0.7rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border)">Allergens</th>
-                        </tr></thead>
-                        <tbody id="sc-ing-tbody">
-                            <tr><td colspan="4" style="padding:32px;text-align:center;color:var(--muted)">No recipe selected</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-                <div style="padding:0 24px 20px" id="sc-instructions-wrap" style="display:none">
-                    <div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--dark);margin-bottom:12px;padding-top:16px;border-top:1px solid var(--border)">Instructions</div>
-                    <ol style="padding-left:20px;font-size:0.875rem;color:var(--mid);line-height:1.7" id="sc-instructions-list"></ol>
-                </div>
-            </div>
-
-            <!-- Scaler panel -->
-            <div class="card" style="padding:0;overflow:hidden;position:sticky;top:80px">
-                <div style="background:var(--primary);padding:18px 22px">
-                    <div style="font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.7);margin-bottom:2px">Scale Recipe</div>
-                    <div style="font-family:'Playfair Display',serif;font-size:1.1rem;color:#fff">Adjust Servings</div>
-                </div>
-
-                <!-- Recipe picker -->
-                <div style="padding:16px 18px;border-bottom:1px solid var(--border)">
-                    <label style="font-size:0.72rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px">Select Recipe</label>
-                    <select id="sc-recipe-select" onchange="scSelectRecipe(this.value)" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:7px;font-size:0.875rem">
-                        <option value="">— choose a recipe —</option>
-                    </select>
-                </div>
-
-                <div style="padding:18px 18px 0">
-                    <!-- +/- control -->
-                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
-                        <span style="font-size:0.72rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted)">Servings</span>
-                        <div style="display:flex;align-items:center;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--bg)">
-                            <button onclick="scChange(-1)" style="width:34px;height:34px;border:none;background:none;cursor:pointer;font-size:1.1rem;color:var(--mid);transition:all 0.15s" id="sc-btn-dec">−</button>
-                            <input type="number" id="sc-input" value="1" min="1" max="100" oninput="scSetServing(parseInt(this.value)||1)"
-                                style="width:48px;height:34px;border:none;border-left:1px solid var(--border);border-right:1px solid var(--border);background:white;font-family:monospace;font-size:1rem;font-weight:600;color:var(--primary);text-align:center;outline:none">
-                            <button onclick="scChange(1)"  style="width:34px;height:34px;border:none;background:none;cursor:pointer;font-size:1.1rem;color:var(--mid);transition:all 0.15s" id="sc-btn-inc">+</button>
-                        </div>
-                    </div>
-
-                    <!-- Slider -->
-                    <div style="position:relative;margin-bottom:6px">
-                        <div style="height:5px;background:var(--bg);border-radius:3px;border:1px solid var(--border);position:relative">
-                            <div id="sc-slider-fill" style="position:absolute;height:100%;background:var(--primary);border-radius:3px;width:0%;transition:width 0.2s"></div>
-                        </div>
-                        <input type="range" id="sc-slider" min="1" max="100" value="1" oninput="scSetServing(parseInt(this.value))"
-                            style="position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;height:100%;margin:0">
-                    </div>
-                    <div style="display:flex;justify-content:space-between;font-size:0.68rem;color:var(--muted);font-family:monospace;margin-bottom:16px">
-                        <span>1</span><span>25</span><span>50</span><span>75</span><span>100</span>
-                    </div>
-
-                    <!-- Presets -->
-                    <div style="font-size:0.68rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:7px">Quick presets</div>
-                    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:16px" id="sc-presets">
-                        <button class="sc-preset" data-n="1"  onclick="scSetServing(1)"  style="padding:7px 4px;background:var(--bg);border:1px solid var(--border);border-radius:7px;cursor:pointer;text-align:center;transition:all 0.15s"><span style="font-family:monospace;font-size:0.9rem;font-weight:500;display:block;color:var(--dark)">1</span><span style="font-size:0.62rem;color:var(--muted)">Solo</span></button>
-                        <button class="sc-preset" data-n="2"  onclick="scSetServing(2)"  style="padding:7px 4px;background:var(--bg);border:1px solid var(--border);border-radius:7px;cursor:pointer;text-align:center;transition:all 0.15s"><span style="font-family:monospace;font-size:0.9rem;font-weight:500;display:block;color:var(--dark)">2</span><span style="font-size:0.62rem;color:var(--muted)">Couple</span></button>
-                        <button class="sc-preset" data-n="4"  onclick="scSetServing(4)"  style="padding:7px 4px;background:var(--bg);border:1px solid var(--border);border-radius:7px;cursor:pointer;text-align:center;transition:all 0.15s"><span style="font-family:monospace;font-size:0.9rem;font-weight:500;display:block;color:var(--dark)">4</span><span style="font-size:0.62rem;color:var(--muted)">Family</span></button>
-                        <button class="sc-preset" data-n="8"  onclick="scSetServing(8)"  style="padding:7px 4px;background:var(--bg);border:1px solid var(--border);border-radius:7px;cursor:pointer;text-align:center;transition:all 0.15s"><span style="font-family:monospace;font-size:0.9rem;font-weight:500;display:block;color:var(--dark)">8</span><span style="font-size:0.62rem;color:var(--muted)">Party</span></button>
-                        <button class="sc-preset" data-n="12" onclick="scSetServing(12)" style="padding:7px 4px;background:var(--bg);border:1px solid var(--border);border-radius:7px;cursor:pointer;text-align:center;transition:all 0.15s"><span style="font-family:monospace;font-size:0.9rem;font-weight:500;display:block;color:var(--dark)">12</span><span style="font-size:0.62rem;color:var(--muted)">Crowd</span></button>
-                        <button class="sc-preset" data-n="24" onclick="scSetServing(24)" style="padding:7px 4px;background:var(--bg);border:1px solid var(--border);border-radius:7px;cursor:pointer;text-align:center;transition:all 0.15s"><span style="font-family:monospace;font-size:0.9rem;font-weight:500;display:block;color:var(--dark)">24</span><span style="font-size:0.62rem;color:var(--muted)">Catering</span></button>
-                        <button class="sc-preset" data-n="50" onclick="scSetServing(50)" style="padding:7px 4px;background:var(--bg);border:1px solid var(--border);border-radius:7px;cursor:pointer;text-align:center;transition:all 0.15s"><span style="font-family:monospace;font-size:0.9rem;font-weight:500;display:block;color:var(--dark)">50</span><span style="font-size:0.62rem;color:var(--muted)">Event</span></button>
-                        <button class="sc-preset" data-n="100" onclick="scSetServing(100)" style="padding:7px 4px;background:var(--bg);border:1px solid var(--border);border-radius:7px;cursor:pointer;text-align:center;transition:all 0.15s"><span style="font-family:monospace;font-size:0.9rem;font-weight:500;display:block;color:var(--dark)">100</span><span style="font-size:0.62rem;color:var(--muted)">Bulk</span></button>
-                    </div>
-
-                    <!-- Scale info -->
-                    <div style="background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:12px 14px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between">
-                        <div>
-                            <div style="font-size:0.72rem;color:var(--muted)">Scale factor</div>
-                            <div style="font-size:0.72rem;color:var(--muted);margin-top:2px" id="sc-factor-desc">—</div>
-                        </div>
-                        <div style="font-family:monospace;font-size:1.2rem;font-weight:600;color:var(--dark)" id="sc-factor-display">—</div>
-                    </div>
-
-                    <!-- Fraction toggle -->
-                    <label style="display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:10px 12px;margin-bottom:14px;cursor:pointer">
-                        <span style="font-size:0.8rem;color:var(--mid);flex:1">Show as fractions (½, ¾…)</span>
-                        <input type="checkbox" id="sc-fractions" onchange="scRender()" checked style="width:16px;height:16px;accent-color:var(--primary);cursor:pointer">
-                    </label>
-
-                    <div style="height:1px;background:var(--border);margin-bottom:14px"></div>
-
-                    <!-- Copy + Reset -->
-                    <button onclick="scCopy()" id="sc-copy-btn" style="width:100%;padding:11px;background:var(--dark);color:#fff;border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-weight:600;font-size:0.875rem;cursor:pointer;margin-bottom:8px;transition:all 0.2s">
-                        Copy scaled ingredients
-                    </button>
-                    <button onclick="scReset()" style="width:100%;padding:9px;background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:0.8rem;cursor:pointer;transition:all 0.2s;margin-bottom:18px">
-                        ↺ Reset to original
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
     </div>
 
     <!-- ═══════════════════════════════ RECIPE BUILDER ═══════════════════════════════ -->
@@ -1085,6 +1290,63 @@
 
 <footer>RecipeMaster Pro &copy; 2025 — All rights reserved</footer>
 
+<!-- ═══════════════════════════════ COOK MODE OVERLAY ═══════════════════════════════ -->
+<div id="cook-mode-overlay">
+
+    <!-- Header -->
+    <div class="cm-header">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1">
+            <i class="fas fa-fire" style="color:var(--primary-light);flex-shrink:0"></i>
+            <div class="cm-recipe-name" id="cm-recipe-name">Cook Mode</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+            <button class="cm-close-btn" id="cm-ing-toggle-btn" onclick="cmToggleIngredients()">
+                <i class="fas fa-list"></i> Ingredients
+            </button>
+            <button class="cm-close-btn" onclick="closeCookMode()">
+                <i class="fas fa-times"></i> Exit
+            </button>
+        </div>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="cm-progress-bar-wrap">
+        <div class="cm-progress-bar" id="cm-progress-bar" style="width:0%"></div>
+    </div>
+
+    <!-- Body -->
+    <div class="cm-body" id="cm-body">
+
+        <!-- Step track (slides) -->
+        <div class="cm-track" id="cm-track">
+            <!-- Steps injected by JS -->
+        </div>
+
+        <!-- Swipe hint -->
+        <div class="cm-swipe-hint" id="cm-swipe-hint">← swipe to navigate →</div>
+
+        <!-- Ingredients peek drawer -->
+        <div class="cm-ing-peek" id="cm-ing-peek">
+            <div class="cm-ing-peek-handle" onclick="cmToggleIngredients()">
+                <span class="cm-ing-peek-title">Ingredients</span>
+                <i class="fas fa-chevron-down" id="cm-ing-chevron" style="color:rgba(255,255,255,0.4);font-size:0.8rem"></i>
+            </div>
+            <ul class="cm-ing-list" id="cm-ing-list"></ul>
+        </div>
+    </div>
+
+    <!-- Footer navigation -->
+    <div class="cm-footer">
+        <button class="cm-nav-btn prev" id="cm-prev-btn" onclick="cmNavigate(-1)">
+            <i class="fas fa-arrow-left"></i> Prev
+        </button>
+        <div class="cm-dots" id="cm-dots"></div>
+        <button class="cm-nav-btn next" id="cm-next-btn" onclick="cmNavigate(1)">
+            Next <i class="fas fa-arrow-right"></i>
+        </button>
+    </div>
+</div>
+
 <script>
 // ══════════════════════════════════════════════════════════════════════
 //  STATE
@@ -1295,6 +1557,7 @@ function renderRecipes() {
                     <button class="action-btn view"   title="View"   onclick="viewRecipe(${r.id})"><i class="fas fa-eye"></i></button>
                     <button class="action-btn edit"   title="Edit"   onclick="editRecipe(${r.id})"><i class="fas fa-edit"></i></button>
                     <button class="action-btn delete" title="Delete" onclick="deleteRecipe(${r.id})"><i class="fas fa-trash"></i></button>
+                    <button class="action-btn" title="Cook Mode" onclick="openCookMode(${r.id})" style="background:#fff7ed;color:var(--primary)"><i class="fas fa-fire"></i></button>
                 </div>
             </td>
         </tr>
@@ -1700,163 +1963,422 @@ function esc(str) {
     if (!str) return '';
     return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
-// ══════════════════════════════════════════════════════════════════════
-//  SERVING SCALER
-// ══════════════════════════════════════════════════════════════════════
-let scRecipeId  = null;
-let scServings  = 1;
 
-const SC_FRACTIONS = [
-    [0.125,'⅛'],[0.25,'¼'],[0.333,'⅓'],[0.5,'½'],
-    [0.667,'⅔'],[0.75,'¾'],[0.875,'⅞']
+// ══════════════════════════════════════════════════════════════════════
+//  COOK MODE
+// ══════════════════════════════════════════════════════════════════════
+let cmRecipe       = null;   // active recipe object
+let cmStep         = 0;      // current step index
+let cmTimers       = [];     // per-step: { seconds, remaining, running, intervalId, doneAudio }
+let cmWakeLock     = null;   // Screen Wake Lock API handle
+let cmTouchStartX  = 0;
+let cmTouchStartY  = 0;
+let cmIngOpen      = false;
+
+// ── Timer presets (minutes → seconds) ──────────────────────────────
+const CM_PRESETS = [
+    { label:'1 min',  s: 60   },
+    { label:'3 min',  s: 180  },
+    { label:'5 min',  s: 300  },
+    { label:'10 min', s: 600  },
+    { label:'15 min', s: 900  },
+    { label:'20 min', s: 1200 },
+    { label:'30 min', s: 1800 },
 ];
 
-function scToFraction(n) {
-    if (!document.getElementById('sc-fractions').checked) return scSmartNum(n);
-    if (n === 0) return '0';
-    const whole = Math.floor(n), dec = n - whole;
-    if (dec < 0.04) return whole || '0';
-    let best = SC_FRACTIONS[0], bestD = Infinity;
-    for (const [v, s] of SC_FRACTIONS) { const d = Math.abs(dec - v); if (d < bestD) { bestD = d; best = [v, s]; } }
-    return whole ? `${whole} ${best[1]}` : best[1];
+// ── Smart timer detection ────────────────────────────────────────────
+// Scans step text for phrases like "20 minutes", "1 hr 30 min", "45 seconds"
+function cmDetectTimer(text) {
+    const t = text.toLowerCase();
+    let totalSeconds = 0;
+    const hrMatch  = t.match(/(\d+)\s*h(?:our|r)?s?/);
+    const minMatch = t.match(/(\d+)[\s-]*min(?:ute)?s?/);
+    const secMatch = t.match(/(\d+)\s*sec(?:ond)?s?/);
+    if (hrMatch)  totalSeconds += parseInt(hrMatch[1])  * 3600;
+    if (minMatch) totalSeconds += parseInt(minMatch[1]) * 60;
+    if (secMatch) totalSeconds += parseInt(secMatch[1]);
+    // Also handle "X to Y minutes" — use the upper bound
+    const rangeMatch = t.match(/(\d+)\s*to\s*(\d+)\s*min/);
+    if (rangeMatch && !minMatch) totalSeconds += parseInt(rangeMatch[2]) * 60;
+    return totalSeconds > 0 ? totalSeconds : 0;
 }
 
-function scSmartNum(n) {
-    if (!n) return '0';
-    if (Number.isInteger(n)) return String(n);
-    if (n < 10) return parseFloat(n.toFixed(2)).toString();
-    return Math.round(n).toString();
-}
-
-function scPopulateSelect() {
-    const sel = document.getElementById('sc-recipe-select');
-    const cur = sel.value;
-    sel.innerHTML = '<option value="">— choose a recipe —</option>';
-    recipes.forEach(r => {
-        const opt = document.createElement('option');
-        opt.value = r.id;
-        opt.textContent = r.name;
-        if (r.id == cur) opt.selected = true;
-        sel.appendChild(opt);
-    });
-}
-
-function scSelectRecipe(id) {
-    scRecipeId = parseInt(id) || null;
-    if (!scRecipeId) return;
-    const r = recipes.find(x => x.id === scRecipeId);
-    if (!r) return;
-    scServings = r.servings || 1;
-    document.getElementById('sc-input').value  = scServings;
-    document.getElementById('sc-slider').value = Math.min(scServings, 100);
-    scRender();
-}
-
-function scSetServing(n) {
-    n = Math.max(1, Math.min(100, Math.round(n) || 1));
-    scServings = n;
-    document.getElementById('sc-input').value  = n;
-    document.getElementById('sc-slider').value = Math.min(n, 100);
-    document.getElementById('sc-slider-fill').style.width = ((n - 1) / 99 * 100) + '%';
-    document.querySelectorAll('.sc-preset').forEach(b => {
-        const isActive = parseInt(b.dataset.n) === n;
-        b.style.borderColor    = isActive ? 'var(--primary)' : 'var(--border)';
-        b.style.background     = isActive ? 'var(--primary-glow)' : 'var(--bg)';
-    });
-    scRender();
-}
-
-function scChange(delta) { scSetServing(scServings + delta); }
-
-function scReset() {
-    if (!scRecipeId) return;
-    const r = recipes.find(x => x.id === scRecipeId);
-    if (r) scSetServing(r.servings || 1);
-}
-
-function scRender() {
-    const r = scRecipeId ? recipes.find(x => x.id === scRecipeId) : null;
-    if (!r) {
-        document.getElementById('sc-factor-display').textContent = '—';
-        document.getElementById('sc-factor-desc').textContent = '—';
-        return;
-    }
-
-    const base   = r.servings || 1;
-    const factor = scServings / base;
-
-    // Header
-    document.getElementById('sc-title').textContent    = r.name;
-    document.getElementById('sc-category').textContent = r.category || '';
-    document.getElementById('sc-desc').textContent     = r.description || '';
-    document.getElementById('sc-prep').textContent     = r.prepTime  ? r.prepTime + ' min'  : '—';
-    document.getElementById('sc-cook').textContent     = r.cookTime  ? r.cookTime + ' min'  : '—';
-    document.getElementById('sc-base').textContent     = base + ' srv';
-    document.getElementById('sc-scaled').textContent   = scServings + ' srv';
-
-    // Factor pill
-    const fEl = document.getElementById('sc-factor-display');
-    fEl.textContent = '×' + (factor % 1 === 0 ? factor.toFixed(1) : factor.toFixed(2));
-    fEl.style.color = factor > 1 ? 'var(--success)' : factor < 1 ? 'var(--danger)' : 'var(--muted)';
-    document.getElementById('sc-factor-desc').textContent =
-        factor === 1 ? 'No change' :
-        factor > 1   ? `+${((factor-1)*100).toFixed(0)}% more` :
-                       `${((1-factor)*100).toFixed(0)}% less`;
-
-    // Ingredients table
-    const tbody = document.getElementById('sc-ing-tbody');
-    if (!r.ingredients || !r.ingredients.length) {
-        tbody.innerHTML = '<tr><td colspan="4" style="padding:24px;text-align:center;color:var(--muted)">No ingredients on this recipe</td></tr>';
+// ── Open Cook Mode ───────────────────────────────────────────────────
+function openCookMode(recipeId) {
+    let r;
+    if (recipeId) {
+        r = recipes.find(x => x.id === recipeId);
     } else {
-        tbody.innerHTML = r.ingredients.map(ing => {
-            const scaled = ing.qty * factor;
-            const match  = ingredients.find(x => x.name === ing.name);
-            const allergenHtml = match && match.allergens.length
-                ? match.allergens.map(a => `<span class="badge badge-warn">${esc(a)}</span>`).join(' ')
-                : '<span style="color:var(--muted);font-size:0.78rem">—</span>';
-            return `
-                <tr style="transition:background 0.15s" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background=''">
-                    <td style="padding:11px 12px;border-bottom:1px solid var(--border);color:var(--dark);font-weight:500">${esc(ing.name)}</td>
-                    <td style="padding:11px 12px;border-bottom:1px solid var(--border);text-align:right;font-family:monospace;color:var(--muted);font-size:0.85rem">${scToFraction(ing.qty)} ${ing.unit}</td>
-                    <td style="padding:11px 12px;border-bottom:1px solid var(--border);text-align:right;font-family:monospace;font-weight:600;color:var(--primary);font-size:0.9rem">${scToFraction(scaled)} ${ing.unit}</td>
-                    <td style="padding:11px 12px;border-bottom:1px solid var(--border)">${allergenHtml}</td>
-                </tr>`;
-        }).join('');
+        // Called from header button — show picker
+        if (!recipes.length) { toast('No recipes yet — create one first!', 'error'); return; }
+        if (recipes.length === 1) { r = recipes[0]; }
+        else {
+            // Build a quick-pick modal inline
+            const name = prompt('Enter recipe name to cook (or press OK for the first one):');
+            r = name
+                ? recipes.find(x => x.name.toLowerCase().includes(name.toLowerCase())) || recipes[0]
+                : recipes[0];
+        }
+    }
+    if (!r) { toast('Recipe not found.', 'error'); return; }
+    if (!r.instructions || !r.instructions.length) {
+        toast('This recipe has no instructions yet.', 'error'); return;
     }
 
-    // Instructions
-    const instrWrap = document.getElementById('sc-instructions-wrap');
-    const instrList = document.getElementById('sc-instructions-list');
-    if (r.instructions && r.instructions.length) {
-        instrList.innerHTML = r.instructions.map(s => `<li style="margin-bottom:8px">${esc(s)}</li>`).join('');
-        instrWrap.style.display = 'block';
-    } else {
-        instrWrap.style.display = 'none';
-    }
+    cmRecipe = r;
+    cmStep   = 0;
+    cmIngOpen = false;
 
-    // Slider fill sync
-    document.getElementById('sc-slider-fill').style.width = ((scServings - 1) / 99 * 100) + '%';
-}
-
-function scCopy() {
-    const r = scRecipeId ? recipes.find(x => x.id === scRecipeId) : null;
-    if (!r) { toast('Select a recipe first.', 'error'); return; }
-    const factor = scServings / (r.servings || 1);
-    const lines  = [`${r.name} — ${scServings} servings (×${factor.toFixed(2)})`, ''];
-    (r.ingredients || []).forEach(ing => {
-        lines.push(`• ${scToFraction(ing.qty * factor)} ${ing.unit} ${ing.name}`);
+    // Build per-step timer state
+    cmTimers = r.instructions.map(step => {
+        const detected = cmDetectTimer(step);
+        return {
+            total:      detected,
+            remaining:  detected,
+            running:    false,
+            intervalId: null,
+            preset:     detected,  // track which preset is highlighted
+        };
     });
-    navigator.clipboard.writeText(lines.join('\n')).then(() => {
-        const btn = document.getElementById('sc-copy-btn');
-        btn.textContent = '✓ Copied!';
-        btn.style.background = 'var(--success)';
-        setTimeout(() => { btn.textContent = 'Copy scaled ingredients'; btn.style.background = 'var(--dark)'; }, 2000);
-    }).catch(() => toast('Copy failed.', 'error'));
+
+    cmBuildUI();
+    cmRender();
+
+    // Show overlay
+    document.getElementById('cook-mode-overlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+
+    // Request Wake Lock (keep screen on)
+    cmRequestWakeLock();
+
+    // Swipe support
+    cmSetupSwipe();
 }
 
-// Re-populate scaler dropdown whenever recipes change
-const _origRenderRecipes = renderRecipes;
-renderRecipes = function() { _origRenderRecipes(); scPopulateSelect(); };
+// ── Close Cook Mode ──────────────────────────────────────────────────
+function closeCookMode() {
+    // Clear all running timers
+    cmTimers.forEach(t => { if (t.intervalId) clearInterval(t.intervalId); });
+    cmTimers = [];
+
+    // Release wake lock
+    if (cmWakeLock) { cmWakeLock.release().catch(() => {}); cmWakeLock = null; }
+
+    document.getElementById('cook-mode-overlay').classList.remove('active');
+    document.getElementById('cm-ing-peek').classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+// ── Wake Lock ────────────────────────────────────────────────────────
+async function cmRequestWakeLock() {
+    if (!('wakeLock' in navigator)) return;
+    try {
+        cmWakeLock = await navigator.wakeLock.request('screen');
+        cmWakeLock.addEventListener('release', () => { cmWakeLock = null; });
+    } catch (_) { /* silently ignore — not all browsers support it */ }
+}
+
+// ── Build the step slides once ───────────────────────────────────────
+function cmBuildUI() {
+    const r = cmRecipe;
+
+    // Recipe name
+    document.getElementById('cm-recipe-name').textContent = r.name;
+
+    // Ingredients list
+    const ingList = document.getElementById('cm-ing-list');
+    ingList.innerHTML = (r.ingredients || []).map(ing =>
+        `<li class="cm-ing-item"><span class="cm-ing-qty">${ing.qty} ${ing.unit}</span>${esc(ing.name)}</li>`
+    ).join('') || '<li style="color:rgba(255,255,255,0.4);font-size:0.875rem">No ingredients listed.</li>';
+
+    // Build step slides
+    const track = document.getElementById('cm-track');
+    track.innerHTML = r.instructions.map((step, i) => {
+        const t = cmTimers[i];
+        const hasTimer = t.total > 0;
+        const presetBtns = CM_PRESETS.map(p =>
+            `<button class="cm-timer-preset${t.total === p.s ? ' active' : ''}"
+                onclick="cmSetTimer(${i}, ${p.s})">${p.label}</button>`
+        ).join('');
+
+        // Highlight time-related words in step text
+        const highlighted = step.replace(
+            /(\d+[\s-]*(?:hour|hr|minute|min|second|sec)s?(?:\s*to\s*\d+[\s-]*(?:minute|min)s?)?)/gi,
+            '<strong>$1</strong>'
+        );
+
+        return `
+        <div class="cm-step-slide" id="cm-slide-${i}">
+            <div class="cm-step-num">Step ${i + 1} of ${r.instructions.length}</div>
+            <div class="cm-step-text">${highlighted}</div>
+            ${hasTimer ? `
+            <div class="cm-timer-wrap">
+                <div class="cm-timer-display" id="cm-timer-display-${i}">${cmFmtTime(t.remaining)}</div>
+                <div class="cm-timer-controls">
+                    <button class="cm-timer-btn start" id="cm-timer-start-${i}" onclick="cmTimerToggle(${i})">
+                        <i class="fas fa-play"></i> Start
+                    </button>
+                    <button class="cm-timer-btn pause" id="cm-timer-pause-${i}" onclick="cmTimerToggle(${i})" style="display:none">
+                        <i class="fas fa-pause"></i> Pause
+                    </button>
+                    <button class="cm-timer-btn reset" onclick="cmTimerReset(${i})">Reset</button>
+                </div>
+            </div>` : `
+            <div class="cm-timer-wrap">
+                <div class="cm-timer-set">
+                    <span style="font-size:0.75rem;color:rgba(255,255,255,0.3);letter-spacing:0.06em;text-transform:uppercase">Add timer:</span>
+                    ${presetBtns}
+                </div>
+                <div id="cm-custom-timer-${i}" style="display:none">
+                    <div class="cm-timer-display" id="cm-timer-display-${i}">—</div>
+                    <div class="cm-timer-controls">
+                        <button class="cm-timer-btn start" id="cm-timer-start-${i}" onclick="cmTimerToggle(${i})"><i class="fas fa-play"></i> Start</button>
+                        <button class="cm-timer-btn pause" id="cm-timer-pause-${i}" onclick="cmTimerToggle(${i})" style="display:none"><i class="fas fa-pause"></i> Pause</button>
+                        <button class="cm-timer-btn reset" onclick="cmTimerReset(${i})">Reset</button>
+                    </div>
+                </div>
+            </div>`}
+        </div>`;
+    }).join('');
+
+    // Dots
+    const dotsEl = document.getElementById('cm-dots');
+    dotsEl.innerHTML = r.instructions.map((_, i) =>
+        `<div class="cm-dot" id="cm-dot-${i}" onclick="cmGoTo(${i})"></div>`
+    ).join('');
+}
+
+// ── Render current step state ────────────────────────────────────────
+function cmRender() {
+    const total = cmRecipe.instructions.length;
+
+    // Slide track
+    document.getElementById('cm-track').style.transform = `translateX(-${cmStep * 100}%)`;
+
+    // Progress bar
+    document.getElementById('cm-progress-bar').style.width =
+        total === 1 ? '100%' : ((cmStep / (total - 1)) * 100) + '%';
+
+    // Dots
+    for (let i = 0; i < total; i++) {
+        const d = document.getElementById(`cm-dot-${i}`);
+        if (!d) continue;
+        d.className = 'cm-dot' + (i === cmStep ? ' active' : i < cmStep ? ' done' : '');
+    }
+
+    // Prev / Next buttons
+    document.getElementById('cm-prev-btn').disabled = cmStep === 0;
+    const nextBtn = document.getElementById('cm-next-btn');
+    if (cmStep === total - 1) {
+        nextBtn.className = 'cm-nav-btn finish';
+        nextBtn.innerHTML = '<i class="fas fa-check"></i> Finish';
+        nextBtn.onclick = cmFinish;
+    } else {
+        nextBtn.className = 'cm-nav-btn next';
+        nextBtn.innerHTML = 'Next <i class="fas fa-arrow-right"></i>';
+        nextBtn.onclick = () => cmNavigate(1);
+    }
+}
+
+// ── Navigation ───────────────────────────────────────────────────────
+function cmNavigate(delta) {
+    const next = cmStep + delta;
+    if (next < 0 || next >= cmRecipe.instructions.length) return;
+    cmStep = next;
+    // Close ingredients drawer when navigating
+    if (cmIngOpen) cmToggleIngredients();
+    cmRender();
+}
+
+function cmGoTo(i) {
+    cmStep = i;
+    cmRender();
+}
+
+// ── Finish ───────────────────────────────────────────────────────────
+function cmFinish() {
+    // Clear all timers
+    cmTimers.forEach(t => { if (t.intervalId) clearInterval(t.intervalId); });
+
+    // Replace body with done screen
+    const body = document.getElementById('cm-body');
+    body.innerHTML = `
+        <div class="cm-done-screen">
+            <div class="cm-done-icon">🎉</div>
+            <div class="cm-done-title">You did it!</div>
+            <div class="cm-done-sub">${esc(cmRecipe.name)} is ready to serve.</div>
+            <button class="cm-done-btn" onclick="closeCookMode()">Exit Cook Mode</button>
+        </div>`;
+
+    // Hide footer
+    document.querySelector('.cm-footer').style.display = 'none';
+    document.getElementById('cm-progress-bar').style.width = '100%';
+}
+
+// ── Timer ────────────────────────────────────────────────────────────
+function cmSetTimer(stepIdx, seconds) {
+    const t = cmTimers[stepIdx];
+    if (t.intervalId) clearInterval(t.intervalId);
+    t.total     = seconds;
+    t.remaining = seconds;
+    t.running   = false;
+    t.intervalId = null;
+
+    // Show custom timer controls
+    const customWrap = document.getElementById(`cm-custom-timer-${stepIdx}`);
+    if (customWrap) customWrap.style.display = 'block';
+
+    // Update preset highlight
+    document.querySelectorAll(`#cm-slide-${stepIdx} .cm-timer-preset`).forEach(b => {
+        b.classList.toggle('active', parseInt(b.textContent) !== NaN &&
+            CM_PRESETS.find(p => p.s === seconds && b.textContent.trim() === p.label));
+    });
+    // Simpler: compare by text
+    document.querySelectorAll(`#cm-slide-${stepIdx} .cm-timer-preset`).forEach(b => {
+        const match = CM_PRESETS.find(p => p.label === b.textContent.trim());
+        b.classList.toggle('active', match && match.s === seconds);
+    });
+
+    cmTimerUpdateDisplay(stepIdx);
+    // Reset start/pause buttons
+    const startBtn = document.getElementById(`cm-timer-start-${stepIdx}`);
+    const pauseBtn = document.getElementById(`cm-timer-pause-${stepIdx}`);
+    if (startBtn) startBtn.style.display = '';
+    if (pauseBtn) pauseBtn.style.display = 'none';
+}
+
+function cmTimerToggle(stepIdx) {
+    const t = cmTimers[stepIdx];
+    if (!t || t.total === 0) return;
+
+    if (t.running) {
+        // Pause
+        clearInterval(t.intervalId);
+        t.intervalId = null;
+        t.running    = false;
+        document.getElementById(`cm-timer-start-${stepIdx}`).style.display = '';
+        document.getElementById(`cm-timer-pause-${stepIdx}`).style.display = 'none';
+    } else {
+        if (t.remaining <= 0) return; // already done
+        t.running = true;
+        document.getElementById(`cm-timer-start-${stepIdx}`).style.display = 'none';
+        document.getElementById(`cm-timer-pause-${stepIdx}`).style.display = '';
+        t.intervalId = setInterval(() => {
+            t.remaining--;
+            cmTimerUpdateDisplay(stepIdx);
+            if (t.remaining <= 0) {
+                clearInterval(t.intervalId);
+                t.intervalId = null;
+                t.running    = false;
+                cmTimerDone(stepIdx);
+            }
+        }, 1000);
+    }
+}
+
+function cmTimerReset(stepIdx) {
+    const t = cmTimers[stepIdx];
+    if (!t) return;
+    if (t.intervalId) clearInterval(t.intervalId);
+    t.running    = false;
+    t.intervalId = null;
+    t.remaining  = t.total;
+    const disp = document.getElementById(`cm-timer-display-${stepIdx}`);
+    if (disp) { disp.className = 'cm-timer-display'; disp.textContent = cmFmtTime(t.remaining); }
+    const startBtn = document.getElementById(`cm-timer-start-${stepIdx}`);
+    const pauseBtn = document.getElementById(`cm-timer-pause-${stepIdx}`);
+    if (startBtn) startBtn.style.display = '';
+    if (pauseBtn) pauseBtn.style.display = 'none';
+}
+
+function cmTimerUpdateDisplay(stepIdx) {
+    const t    = cmTimers[stepIdx];
+    const disp = document.getElementById(`cm-timer-display-${stepIdx}`);
+    if (!disp) return;
+    disp.textContent = cmFmtTime(t.remaining);
+    disp.className   = 'cm-timer-display' + (t.remaining <= 0 ? ' done' : t.running ? ' running' : '');
+}
+
+function cmTimerDone(stepIdx) {
+    cmTimerUpdateDisplay(stepIdx);
+    // Restore start button (so they can see it's done)
+    const startBtn = document.getElementById(`cm-timer-start-${stepIdx}`);
+    const pauseBtn = document.getElementById(`cm-timer-pause-${stepIdx}`);
+    if (startBtn) startBtn.style.display = '';
+    if (pauseBtn) pauseBtn.style.display = 'none';
+    // Play a beep via Web Audio API
+    cmBeep();
+    // Show a toast
+    toast(`⏱ Timer done — Step ${stepIdx + 1}`, 'success');
+}
+
+function cmFmtTime(seconds) {
+    if (seconds < 0) seconds = 0;
+    const h = Math.floor(seconds / 3600);
+    const m = Math.floor((seconds % 3600) / 60);
+    const s = seconds % 60;
+    if (h > 0) return `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+function cmBeep() {
+    try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [0, 0.15, 0.3].forEach(offset => {
+            const osc  = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.frequency.value = 880;
+            osc.type = 'sine';
+            gain.gain.setValueAtTime(0.4, ctx.currentTime + offset);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.2);
+            osc.start(ctx.currentTime + offset);
+            osc.stop(ctx.currentTime + offset + 0.22);
+        });
+    } catch (_) { /* audio not supported — silently skip */ }
+}
+
+// ── Ingredients drawer ───────────────────────────────────────────────
+function cmToggleIngredients() {
+    cmIngOpen = !cmIngOpen;
+    document.getElementById('cm-ing-peek').classList.toggle('open', cmIngOpen);
+    const chevron = document.getElementById('cm-ing-chevron');
+    chevron.className = cmIngOpen ? 'fas fa-chevron-up' : 'fas fa-chevron-down';
+    chevron.style.color = cmIngOpen ? 'var(--primary-light)' : 'rgba(255,255,255,0.4)';
+}
+
+// ── Touch / Swipe ────────────────────────────────────────────────────
+function cmSetupSwipe() {
+    const overlay = document.getElementById('cook-mode-overlay');
+    overlay.addEventListener('touchstart', e => {
+        cmTouchStartX = e.touches[0].clientX;
+        cmTouchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    overlay.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - cmTouchStartX;
+        const dy = e.changedTouches[0].clientY - cmTouchStartY;
+        if (Math.abs(dx) < 40 || Math.abs(dy) > Math.abs(dx)) return; // ignore taps / vertical scrolls
+        cmNavigate(dx < 0 ? 1 : -1);
+    }, { passive: true });
+}
+
+// ── Keyboard navigation ──────────────────────────────────────────────
+document.addEventListener('keydown', e => {
+    const overlay = document.getElementById('cook-mode-overlay');
+    if (!overlay.classList.contains('active')) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') cmNavigate(1);
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   cmNavigate(-1);
+    if (e.key === 'Escape') closeCookMode();
+    if (e.key === ' ') { e.preventDefault(); cmTimerToggle(cmStep); }
+});
+
+// Re-acquire wake lock if tab becomes visible again
+document.addEventListener('visibilitychange', () => {
+    const overlay = document.getElementById('cook-mode-overlay');
+    if (document.visibilityState === 'visible' && overlay.classList.contains('active') && !cmWakeLock) {
+        cmRequestWakeLock();
+    }
+});
 </script>
 </body>
 </html>
