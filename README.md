@@ -8,3 +8,12 @@ Contains a browser application titled RecipeMaster Pro. This is a supplementary 
 
 ## Featured operations management portfolio
 [Explore the curated portfolio](https://github.com/StiliIlist/vendor-scaled-operations-lab-Select-Public./blob/main/PORTFOLIO.md).
+
+
+## Application file and review guide
+
+[index.html](index.html) is the single application artifact. Source functions cover recipe creation/editing, ingredient management, search, cooking-mode steps and timers, serving scaling and meal planning. These are observed implementation areas, not independently tested functionality.
+
+**Operations learning connection:** standard recipes and portion scaling illustrate standardized work. Reference example: a recipe for 4 servings requiring 200 g scales to 300 g for 6 servings (factor 1.5), assuming linear ingredient scaling. Real cooking times and process constraints need not scale linearly.
+
+Proposed tests: create/edit/delete a fictional recipe, check ingredient quantities at multiple serving counts, timer behavior, navigation and meal plan changes, and verify persistence where implemented. No food safety or nutrition validation is claimed.
