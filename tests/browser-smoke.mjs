@@ -1,0 +1,22 @@
+import { chromium } from 'playwright';
+import {createServer} from 'node:http';
+import {readFile} from 'node:fs/promises';
+import {resolve,extname} from 'node:path';
+const root=process.cwd();
+const server=createServer(async(req,res)=>{try{const path=resolve(root,'.'+new URL(req.url,'http://localhost').pathname);if(!path.startsWith(root+'/')&&path!==root){res.writeHead(403).end();return}const p=path===root?resolve(root,'index.html'):path;const data=await readFile(p);res.setHeader('Content-Type',({'.html':'text/html','.js':'text/javascript','.css':'text/css'})[extname(p)]||'application/octet-stream');res.end(data)}catch{res.writeHead(404).end()}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+const page=await browser.newPage({acceptDownloads:true});
+const errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('dialog',d=>d.accept());
+const check=(ok,msg)=>{if(!ok)throw Error(msg);console.log('PASS',msg)};
+try{await page.goto('http://127.0.0.1:'+server.address().port+'/');
+await page.locator('[data-page="serving-scaler"]').click();
+await page.waitForFunction(()=>document.querySelectorAll('#sc-recipe-select option').length>1);
+const options=await page.locator('#sc-recipe-select option').evaluateAll(o=>o.map(x=>x.value).filter(Boolean));
+await page.locator('#sc-recipe-select').selectOption(options[0]);
+await page.evaluate(()=>scSetServing(0));check(await page.locator('#sc-input').inputValue()==='1','lower bound');
+await page.evaluate(()=>scSetServing(101));check(await page.locator('#sc-input').inputValue()==='100','upper bound');
+await page.evaluate(()=>scSetServing(6));check(await page.locator('#sc-input').inputValue()==='6','valid serving count');
+check((await page.locator('#sc-factor-display').innerText()).includes('×'),'factor displayed');
+check(errors.length===0,'no uncaught page errors: '+errors.join('; '));
+}finally{await browser.close();server.close()}
