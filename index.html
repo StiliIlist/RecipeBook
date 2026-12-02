@@ -2798,6 +2798,10 @@ function saveRecipe() {
     if (!name) { toast('Recipe name is required.', 'error'); return; }
     if (!category) { toast('Please select a category.', 'error'); return; }
 
+    const servingCount = Number(document.getElementById('servings').value || 1);
+    if (!Number.isInteger(servingCount) || servingCount < 1 || servingCount > 100) { toast('Servings must be a whole number from 1 to 100.', 'error'); return; }
+    if (curIngredients.some(i => !Number.isFinite(Number(i.qty)) || Number(i.qty) < 0)) { toast('Ingredient quantities must be nonnegative numbers.', 'error'); return; }
+
     const editId = parseInt(document.getElementById('recipe-name').dataset.editId || '0');
 
     const recipeData = {
@@ -2806,7 +2810,7 @@ function saveRecipe() {
         description: document.getElementById('recipe-description').value.trim(),
         prepTime:    parseInt(document.getElementById('prep-time').value) || 0,
         cookTime:    parseInt(document.getElementById('cook-time').value) || 0,
-        servings:    parseInt(document.getElementById('servings').value) || 1,
+        servings:    servingCount,
         ingredients: curIngredients.map(i => ({ ...i })),
         instructions: [...curInstructions],
     };
@@ -3626,7 +3630,7 @@ function scRender() {
         return;
     }
 
-    const base   = r.servings || 1;
+    const base   = Number.isFinite(Number(r.servings)) && Number(r.servings)>0 ? Number(r.servings) : 1;
     const factor = scServings / base;
 
     // Header
