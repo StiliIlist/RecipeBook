@@ -20,3 +20,6 @@ Proposed tests: create/edit/delete a fictional recipe, check ingredient quantiti
 
 ## Continuous improvement update
 New recipe saves reject serving counts outside integer 1–100 and negative/nonfinite ingredient quantities; scaling guards against invalid legacy base servings. Browser acceptance remains pending.
+
+## Continuous improvement history
+[Improvement log](IMPROVEMENT_LOG.md) — dated changes, scoped QA evidence, unresolved defects and next actions.
