@@ -17,3 +17,6 @@ Contains a browser application titled RecipeMaster Pro. This is a supplementary 
 **Operations learning connection:** standard recipes and portion scaling illustrate standardized work. Reference example: a recipe for 4 servings requiring 200 g scales to 300 g for 6 servings (factor 1.5), assuming linear ingredient scaling. Real cooking times and process constraints need not scale linearly.
 
 Proposed tests: create/edit/delete a fictional recipe, check ingredient quantities at multiple serving counts, timer behavior, navigation and meal plan changes, and verify persistence where implemented. No food safety or nutrition validation is claimed.
+
+## Continuous improvement update
+New recipe saves reject serving counts outside integer 1–100 and negative/nonfinite ingredient quantities; scaling guards against invalid legacy base servings. Browser acceptance remains pending.
