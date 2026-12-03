@@ -6,6 +6,17 @@ Contains a browser application titled RecipeMaster Pro. This is a supplementary 
 
 [View application source](index.html). Download a copy to inspect it in a browser. Features and interactive behavior have not been independently validated.
 
+## Management case brief
+**Situation / task:** Scale recipes consistently for different serving counts.
+
+**Analysis / solution:** Serving ratio, ingredient quantities, recipe management and meal planning.
+
+**Recommendation / illustrative result:** Validate serving counts as integers 1–100; preserve original recipe quantities when scaling.
+
+**Validation and lessons:** Browser smoke passed previously; unit conversions and timers need expanded QA.
+
+[Continuous improvement history](IMPROVEMENT_LOG.md)
+
 ## Featured operations management portfolio
 [Explore the curated portfolio](https://github.com/StiliIlist/vendor-scaled-operations-lab-Select-Public./blob/main/PORTFOLIO.md).
 
